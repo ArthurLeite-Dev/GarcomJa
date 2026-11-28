@@ -1,0 +1,33 @@
+<div class="mb-3">
+  <span class="badge text-bg-secondary">Em construção · Integrante C</span>
+  <h1 class="titulo-pagina h3 mt-2 mb-1">Minhas vagas</h1>
+  <p class="text-muted">
+    Versão inicial só para testar a base. Veja a lista de tarefas em
+    <code>minhas-vagas.component.ts</code>.
+  </p>
+</div>
+
+<div class="card-gj table-responsive">
+  <table class="table align-middle mb-0">
+    <thead>
+      <tr>
+        <th>Vaga</th>
+        <th>Data</th>
+        <th>Horário</th>
+        <th>Remuneração</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let vaga of vagas">
+        <td class="fw-semibold">{{ vaga.titulo }}</td>
+        <td>{{ vaga.data | date: 'dd/MM/yyyy' }}</td>
+        <td>{{ vaga.horario }}</td>
+        <td>{{ vaga.remuneracao | currency: 'BRL' }}</td>
+        <td>
+          <span class="status" [ngClass]="'status-' + vaga.status.toLowerCase()">{{ vaga.status }}</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

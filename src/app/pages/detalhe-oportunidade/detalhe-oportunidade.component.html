@@ -1,0 +1,13 @@
+<a routerLink="/oportunidades" class="d-inline-block mb-3">Voltar para oportunidades</a>
+
+<div class="placeholder-tela" *ngIf="vaga">
+  <span class="badge text-bg-secondary mb-2">Em construção · Integrante B</span>
+  <h1 class="titulo-pagina h3 mb-1">{{ vaga.titulo }}</h1>
+  <p class="text-muted">{{ vaga.estabelecimento?.nomeComercial }} · {{ vaga.local }}</p>
+  <p class="mb-1"><strong>Data:</strong> {{ vaga.data | date: 'dd/MM/yyyy' }} · {{ vaga.horario }}</p>
+  <p class="mb-1"><strong>Remuneração:</strong> {{ vaga.remuneracao | currency: 'BRL' }}</p>
+  <p class="mb-3"><strong>Profissionais:</strong> {{ vaga.quantidade }}</p>
+  <p class="mb-0 small text-muted">
+    Veja a lista de tarefas em <code>detalhe-oportunidade.component.ts</code>.
+  </p>
+</div>

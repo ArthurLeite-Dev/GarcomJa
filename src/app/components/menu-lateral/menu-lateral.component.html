@@ -1,0 +1,36 @@
+<aside class="menu d-flex flex-column p-3">
+  <div class="marca mb-4">
+    <i class="bi bi-cup-hot-fill"></i>GARÇOM <span>JÁ</span>
+  </div>
+
+  <p class="area text-muted small mb-2">
+    {{ auth.ehEstabelecimento() ? 'Área do estabelecimento' : 'Área do garçom' }}
+  </p>
+
+  <ul class="nav nav-pills flex-column gap-1">
+    <li class="nav-item">
+      <a class="nav-link" routerLink="/inicio" routerLinkActive="active">
+        <i class="bi bi-house"></i>Início
+      </a>
+    </li>
+
+    <li class="nav-item" *ngIf="auth.ehGarcom()">
+      <a class="nav-link" routerLink="/oportunidades" routerLinkActive="active">
+        <i class="bi bi-search"></i>Oportunidades
+      </a>
+    </li>
+
+    <li class="nav-item" *ngIf="auth.ehEstabelecimento()">
+      <a class="nav-link" routerLink="/minhas-vagas" routerLinkActive="active">
+        <i class="bi bi-briefcase"></i>Minhas vagas
+      </a>
+    </li>
+  </ul>
+
+  <div class="mt-auto pt-4">
+    <p class="small fw-semibold mb-2">{{ auth.sessao()?.nome }}</p>
+    <button type="button" class="btn btn-gj-outline w-100" (click)="sair()">
+      <i class="bi bi-box-arrow-right me-1"></i>Sair
+    </button>
+  </div>
+</aside>

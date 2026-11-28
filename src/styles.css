@@ -1,0 +1,80 @@
+/*
+ * ESTILOS GLOBAIS (valem para o app inteiro)   |   Responsável: INTEGRANTE A
+ * Mudou algo aqui? Avise no grupo. Estilos de uma tela só ficam no .css da própria tela.
+ */
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+:root {
+  --gj-vermelho: #e1251b;
+  --gj-vermelho-escuro: #b91c14;
+  --gj-vermelho-claro: #fdecea;
+  --gj-fundo: #f6f6f8;
+}
+
+body {
+  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: var(--gj-fundo);
+  color: #1f2128;
+}
+
+.titulo-pagina { font-weight: 700; }
+
+/* Botões da marca: use btn-gj (preenchido) e btn-gj-outline (contorno) */
+.btn-gj {
+  background-color: var(--gj-vermelho);
+  border-color: var(--gj-vermelho);
+  color: #fff;
+  font-weight: 600;
+}
+.btn-gj:hover, .btn-gj:focus {
+  background-color: var(--gj-vermelho-escuro);
+  border-color: var(--gj-vermelho-escuro);
+  color: #fff;
+}
+.btn-gj-outline {
+  background-color: #fff;
+  border: 1px solid var(--gj-vermelho);
+  color: var(--gj-vermelho);
+  font-weight: 600;
+}
+.btn-gj-outline:hover, .btn-gj-outline:focus {
+  background-color: var(--gj-vermelho-claro);
+  border-color: var(--gj-vermelho);
+  color: var(--gj-vermelho-escuro);
+}
+
+/* Cartão branco padrão */
+.card-gj {
+  background: #fff;
+  border: 1px solid #ececf0;
+  border-radius: 14px;
+  padding: 1.25rem;
+}
+
+/*
+ * Selos de status. Uso no HTML:
+ *   <span class="status" [ngClass]="'status-' + vaga.status.toLowerCase()">{{ vaga.status }}</span>
+ * (funciona para Aberta, Urgente, Encerrada, Pendente, Aceita e Recusada)
+ */
+.status {
+  display: inline-block;
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.status-aberta   { background: #e6f6ec; color: #1b7a43; }
+.status-urgente  { background: var(--gj-vermelho); color: #fff; }
+.status-encerrada{ background: #eeeef1; color: #6b6f7a; }
+.status-pendente { background: #fff4d6; color: #9a6b00; }
+.status-aceita   { background: #e6f6ec; color: #1b7a43; }
+.status-recusada { background: var(--gj-vermelho-claro); color: var(--gj-vermelho); }
+
+/* Caixa das telas "em construção" (some quando a tela for desenvolvida) */
+.placeholder-tela {
+  background: #fff;
+  border: 2px dashed #d5d6dc;
+  border-radius: 14px;
+  padding: 1.5rem;
+}

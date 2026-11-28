@@ -1,0 +1,23 @@
+<div class="mb-3">
+  <span class="badge text-bg-secondary">Em construção · Integrante B</span>
+  <h1 class="titulo-pagina h3 mt-2 mb-1">Oportunidades</h1>
+  <p class="text-muted">
+    Versão inicial só para testar a base. Veja a lista de tarefas em
+    <code>oportunidades.component.ts</code>.
+  </p>
+</div>
+
+<ul class="list-group">
+  <li class="list-group-item d-flex justify-content-between align-items-center"
+      *ngFor="let vaga of vagas">
+    <div>
+      <strong>{{ vaga.titulo }}</strong><br>
+      <small class="text-muted">
+        {{ vaga.estabelecimento?.nomeComercial }} ·
+        {{ vaga.data | date: 'dd/MM/yyyy' }} ·
+        {{ vaga.remuneracao | currency: 'BRL' }}
+      </small>
+    </div>
+    <a class="btn btn-gj btn-sm" [routerLink]="['/oportunidades', vaga.id]">Ver detalhes</a>
+  </li>
+</ul>

@@ -1,0 +1,16 @@
+<div class="mb-4">
+  <h1 class="titulo-pagina h3 mb-1">Olá, {{ sessao?.nome }}!</h1>
+  <p class="text-muted mb-0">
+    {{ auth.ehEstabelecimento() ? 'Acompanhe suas vagas e candidaturas.' : 'Encontre trabalhos perto de você.' }}
+  </p>
+</div>
+
+<div class="placeholder-tela">
+  <span class="badge text-bg-secondary mb-2">Em construção · Integrante C</span>
+  <p class="mb-3">
+    Indicadores e listas desta tela serão desenvolvidos. Veja a lista de tarefas em
+    <code>inicio.component.ts</code>.
+  </p>
+  <a *ngIf="auth.ehEstabelecimento()" routerLink="/minhas-vagas" class="btn btn-gj">Publicar nova vaga</a>
+  <a *ngIf="auth.ehGarcom()" routerLink="/oportunidades" class="btn btn-gj">Ver oportunidades</a>
+</div>
