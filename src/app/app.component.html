@@ -1,0 +1,7 @@
+<div class="layout">
+  <app-menu-lateral *ngIf="auth.estaLogado()"></app-menu-lateral>
+
+  <main class="conteudo" [class.sem-moldura]="!auth.estaLogado()">
+    <router-outlet></router-outlet>
+  </main>
+</div>

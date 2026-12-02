@@ -1,0 +1,17 @@
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.conteudo {
+  flex: 1;
+  min-width: 0;
+  padding: 2rem 2.25rem 3rem;
+}
+
+@media (max-width: 768px) {
+  .layout { flex-direction: column; }
+  .conteudo { padding: 1.25rem 1rem 2rem; }
+}
+
+.conteudo.sem-moldura { padding: 0; }

@@ -1,0 +1,21 @@
+.cartao-tipo {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  text-align: left;
+  padding: 1rem;
+  background: #fff;
+  border: 2px solid var(--gj-borda);
+  border-radius: 12px;
+  color: var(--gj-texto);
+  cursor: pointer;
+}
+.cartao-tipo i { font-size: 1.4rem; color: var(--gj-vermelho); }
+.cartao-tipo small { color: var(--gj-texto-suave); }
+.cartao-tipo:hover { border-color: #d5d6dc; }
+.cartao-tipo:focus-visible { outline: 2px solid var(--gj-vermelho); outline-offset: 2px; }
+.cartao-tipo.selecionado {
+  border-color: var(--gj-vermelho);
+  background: var(--gj-vermelho-claro);
+}

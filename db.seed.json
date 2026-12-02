@@ -1,0 +1,102 @@
+{
+  "usuarios": [
+    { "id": 1, "nome": "Bar do Zé", "email": "ze@bardoze.com", "senha": "12345678", "tipo": "estabelecimento" },
+    { "id": 2, "nome": "Espaço Villa Verde", "email": "contato@villaverde.com", "senha": "12345678", "tipo": "estabelecimento" },
+    { "id": 3, "nome": "Cantina Nonna Rosa", "email": "contato@nonnarosa.com", "senha": "12345678", "tipo": "estabelecimento" },
+    { "id": 4, "nome": "Lucas Andrade", "email": "lucas@email.com", "senha": "12345678", "tipo": "garcom" },
+    { "id": 5, "nome": "Mariana Souza", "email": "mariana@email.com", "senha": "12345678", "tipo": "garcom" },
+    { "id": 6, "nome": "Juliana Costa", "email": "juliana@email.com", "senha": "12345678", "tipo": "garcom" }
+  ],
+  "estabelecimentos": [
+    {
+      "id": 1, "usuarioId": 1, "nomeComercial": "Bar do Zé", "responsavel": "José da Silva",
+      "telefone": "(31) 99999-0000", "endereco": "R. Pernambuco, 1000", "bairro": "Savassi",
+      "cidade": "Belo Horizonte", "descricao": "Bar tradicional com música ao vivo nos fins de semana.", "avaliacao": 4.8
+    },
+    {
+      "id": 2, "usuarioId": 2, "nomeComercial": "Espaço Villa Verde", "responsavel": "Carla Mendes",
+      "telefone": "(31) 3333-4455", "endereco": "Av. Otacílio Negrão de Lima, 2500", "bairro": "Pampulha",
+      "cidade": "Belo Horizonte", "descricao": "Casa de eventos para casamentos e formaturas.", "avaliacao": 4.8
+    },
+    {
+      "id": 3, "usuarioId": 3, "nomeComercial": "Cantina Nonna Rosa", "responsavel": "Roberto Rosa",
+      "telefone": "(31) 3222-1010", "endereco": "R. Curitiba, 1800", "bairro": "Lourdes",
+      "cidade": "Belo Horizonte", "descricao": "Cantina italiana com salão amplo e movimento intenso aos domingos.", "avaliacao": 4.6
+    }
+  ],
+  "garcons": [
+    {
+      "id": 1, "usuarioId": 4, "nome": "Lucas Andrade", "telefone": "(31) 98888-1234", "cidade": "Contagem - MG",
+      "experienciaAnos": 3, "disponibilidade": ["Qui", "Sex", "Sáb", "Dom", "Feriados"],
+      "sobreMim": "Garçom há 3 anos, com experiência em casamentos, formaturas e bares movimentados.", "avaliacao": 4.9
+    },
+    {
+      "id": 2, "usuarioId": 5, "nome": "Mariana Souza", "telefone": "(31) 97777-5678", "cidade": "Belo Horizonte - MG",
+      "experienciaAnos": 5, "disponibilidade": ["Sex", "Sáb", "Dom"],
+      "sobreMim": "Cinco anos de salão, atendimento cordial e agilidade em dias de casa cheia.", "avaliacao": 4.8
+    },
+    {
+      "id": 3, "usuarioId": 6, "nome": "Juliana Costa", "telefone": "(31) 96666-9012", "cidade": "Belo Horizonte - MG",
+      "experienciaAnos": 6, "disponibilidade": ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom", "Feriados"],
+      "sobreMim": "Experiência em buffet, eventos corporativos e restaurantes.", "avaliacao": 5.0
+    }
+  ],
+  "vagas": [
+    {
+      "id": 1, "estabelecimentoId": 1, "titulo": "Garçom fim de semana", "data": "2026-12-04",
+      "horario": "18:00 às 23:30", "local": "R. Pernambuco, 1000 - Savassi, Belo Horizonte",
+      "remuneracao": 160, "quantidade": 2, "status": "Aberta",
+      "descricao": "Atendimento de mesas em noite de música ao vivo. Uniforme preto fornecido pela casa."
+    },
+    {
+      "id": 2, "estabelecimentoId": 1, "titulo": "Garçom para jogo do Galo", "data": "2026-12-09",
+      "horario": "19:00 às 00:00", "local": "R. Pernambuco, 1000 - Savassi, Belo Horizonte",
+      "remuneracao": 150, "quantidade": 3, "status": "Urgente",
+      "descricao": "Casa cheia em dia de jogo. Precisa de agilidade e boa comunicação."
+    },
+    {
+      "id": 3, "estabelecimentoId": 1, "titulo": "Reforço para sexta", "data": "2026-12-11",
+      "horario": "18:00 às 23:00", "local": "R. Pernambuco, 1000 - Savassi, Belo Horizonte",
+      "remuneracao": 140, "quantidade": 1, "status": "Aberta",
+      "descricao": "Reforço no salão para a sexta-feira."
+    },
+    {
+      "id": 4, "estabelecimentoId": 1, "titulo": "Equipe de Réveillon", "data": "2026-12-31",
+      "horario": "20:00 às 04:00", "local": "R. Pernambuco, 1000 - Savassi, Belo Horizonte",
+      "remuneracao": 320, "quantidade": 6, "status": "Aberta",
+      "descricao": "Equipe para a noite de Réveillon, com serviço de mesa e bebidas."
+    },
+    {
+      "id": 5, "estabelecimentoId": 1, "titulo": "Happy hour corporativo", "data": "2026-11-20",
+      "horario": "17:00 às 21:00", "local": "R. Pernambuco, 1000 - Savassi, Belo Horizonte",
+      "remuneracao": 130, "quantidade": 3, "status": "Encerrada",
+      "descricao": "Evento corporativo já realizado."
+    },
+    {
+      "id": 6, "estabelecimentoId": 2, "titulo": "Garçom para casamento", "data": "2026-12-12",
+      "horario": "17:00 às 01:00", "local": "Av. Otacílio Negrão de Lima, 2500 - Pampulha, Belo Horizonte",
+      "remuneracao": 220, "quantidade": 4, "status": "Urgente",
+      "descricao": "Casamento com 220 convidados. Serviço de mesa, reposição de bebidas e apoio ao buffet. Uniforme (calça e sapato pretos) por conta do profissional."
+    },
+    {
+      "id": 7, "estabelecimentoId": 3, "titulo": "Atendente de salão", "data": "2026-12-06",
+      "horario": "11:00 às 16:00", "local": "R. Curitiba, 1800 - Lourdes, Belo Horizonte",
+      "remuneracao": 140, "quantidade": 1, "status": "Aberta",
+      "descricao": "Almoço de domingo com salão cheio."
+    },
+    {
+      "id": 8, "estabelecimentoId": 2, "titulo": "Garçom para buffet infantil", "data": "2026-12-13",
+      "horario": "14:00 às 19:00", "local": "Av. Otacílio Negrão de Lima, 2500 - Pampulha, Belo Horizonte",
+      "remuneracao": 150, "quantidade": 2, "status": "Aberta",
+      "descricao": "Festa infantil com buffet. Perfil paciente e simpático."
+    }
+  ],
+  "candidaturas": [
+    { "id": 1, "vagaId": 2, "garconId": 1, "status": "Pendente", "criadaEm": "2026-11-27T10:00:00.000Z" },
+    { "id": 2, "vagaId": 2, "garconId": 2, "status": "Pendente", "criadaEm": "2026-11-27T11:30:00.000Z" },
+    { "id": 3, "vagaId": 1, "garconId": 3, "status": "Aceita", "criadaEm": "2026-11-26T15:00:00.000Z" },
+    { "id": 4, "vagaId": 6, "garconId": 1, "status": "Pendente", "criadaEm": "2026-11-27T18:20:00.000Z" },
+    { "id": 5, "vagaId": 1, "garconId": 1, "status": "Recusada", "criadaEm": "2026-11-25T09:10:00.000Z" },
+    { "id": 6, "vagaId": 4, "garconId": 2, "status": "Pendente", "criadaEm": "2026-11-28T08:45:00.000Z" }
+  ]
+}

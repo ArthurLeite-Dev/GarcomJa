@@ -1,0 +1,64 @@
+:host { display: block; }
+
+.painel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 2.5rem;
+  background: var(--gj-vermelho);
+  color: #fff;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.03em;
+}
+.marca-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--gj-vermelho);
+}
+
+.selo {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.2);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.slogan {
+  margin: 1rem 0;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.descricao { max-width: 380px; }
+
+.destaques { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+.destaques li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.7rem;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .painel { padding: 1.25rem 1.25rem 1.5rem; gap: 0.75rem; }
+  .slogan { font-size: 1.4rem; margin: 0.75rem 0 0; }
+  .descricao, .destaques, .rodape { display: none; }
+}

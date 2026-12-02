@@ -1,0 +1,96 @@
+<div class="tela-auth">
+  <app-painel-marca></app-painel-marca>
+
+  <div class="tela-auth-form">
+    <div class="form-caixa form-caixa-larga">
+      <h1 class="titulo-pagina h3 mb-1">Crie sua conta</h1>
+      <p class="text-muted mb-4">Escolha como você vai usar o GarçomJá.</p>
+
+      <div class="row g-3 mb-4">
+        <div class="col-6">
+          <button type="button" class="cartao-tipo"
+                  [class.selecionado]="tipo === 'estabelecimento'"
+                  [attr.aria-pressed]="tipo === 'estabelecimento'"
+                  (click)="escolherTipo('estabelecimento')">
+            <i class="bi bi-shop" aria-hidden="true"></i>
+            <strong>Sou estabelecimento</strong>
+            <small>Quero contratar garçons</small>
+          </button>
+        </div>
+        <div class="col-6">
+          <button type="button" class="cartao-tipo"
+                  [class.selecionado]="tipo === 'garcom'"
+                  [attr.aria-pressed]="tipo === 'garcom'"
+                  (click)="escolherTipo('garcom')">
+            <i class="bi bi-person" aria-hidden="true"></i>
+            <strong>Sou garçom freelancer</strong>
+            <small>Quero encontrar trabalhos</small>
+          </button>
+        </div>
+      </div>
+
+      <form (ngSubmit)="cadastrar()">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="nome" class="form-label fw-semibold">
+              {{ tipo === 'estabelecimento' ? 'Nome do estabelecimento' : 'Nome completo' }}
+            </label>
+            <input id="nome" name="nome" type="text" class="form-control" autocomplete="organization"
+                   [placeholder]="tipo === 'estabelecimento' ? 'Ex.: Bar do Zé' : 'Seu nome completo'"
+                   [(ngModel)]="nome">
+          </div>
+
+          <div class="col-md-6" *ngIf="tipo === 'estabelecimento'">
+            <label for="responsavel" class="form-label fw-semibold">Nome do responsável</label>
+            <input id="responsavel" name="responsavel" type="text" class="form-control" autocomplete="name"
+                   placeholder="Seu nome completo" [(ngModel)]="responsavel">
+          </div>
+
+          <div class="col-md-6">
+            <label for="email" class="form-label fw-semibold">E-mail</label>
+            <input id="email" name="email" type="email" class="form-control" autocomplete="email"
+                   placeholder="contato@exemplo.com" [(ngModel)]="email">
+          </div>
+
+          <div class="col-md-6">
+            <label for="telefone" class="form-label fw-semibold">Telefone</label>
+            <input id="telefone" name="telefone" type="tel" class="form-control" autocomplete="tel"
+                   placeholder="(31) 99999-0000" [(ngModel)]="telefone">
+          </div>
+
+          <div class="col-md-6">
+            <label for="senha" class="form-label fw-semibold">Senha</label>
+            <input id="senha" name="senha" type="password" class="form-control" autocomplete="new-password"
+                   placeholder="Mínimo 8 caracteres" [(ngModel)]="senha">
+          </div>
+
+          <div class="col-md-6">
+            <label for="confirmarSenha" class="form-label fw-semibold">Confirmar senha</label>
+            <input id="confirmarSenha" name="confirmarSenha" type="password" class="form-control"
+                   autocomplete="new-password" placeholder="Repita a senha" [(ngModel)]="confirmarSenha">
+          </div>
+        </div>
+
+        <div class="form-check my-3">
+          <input id="termos" name="termos" type="checkbox" class="form-check-input" [(ngModel)]="aceitouTermos">
+          <label for="termos" class="form-check-label small">
+            Li e aceito os Termos de Uso e a Política de Privacidade
+          </label>
+        </div>
+
+        <div class="alert alert-danger py-2" role="alert" *ngIf="erro">{{ erro }}</div>
+        <div class="alert alert-success py-2" role="status" *ngIf="sucesso">
+          Conta criada com sucesso! Levando você para o login...
+        </div>
+
+        <button type="submit" class="btn btn-gj w-100" [disabled]="salvando || sucesso">
+          {{ salvando ? 'Criando conta...' : 'Criar conta' }}
+        </button>
+      </form>
+
+      <p class="text-center small mt-3 mb-0">
+        Já tem uma conta? <a routerLink="/login" class="fw-semibold">Entrar</a>
+      </p>
+    </div>
+  </div>
+</div>

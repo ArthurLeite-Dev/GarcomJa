@@ -1,0 +1,127 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+:root {
+  --gj-vermelho: #e1251b;
+  --gj-vermelho-escuro: #b91c14;
+  --gj-vermelho-claro: #fdecea;
+  --gj-fundo: #f6f6f8;
+  --gj-texto: #1f2128;
+  --gj-texto-suave: #5b5f6b;
+  --gj-borda: #ececf0;
+
+  --bs-secondary-color: var(--gj-texto-suave);
+  --bs-link-color-rgb: 225, 37, 27;
+  --bs-link-hover-color-rgb: 185, 28, 20;
+  --bs-border-color: var(--gj-borda);
+}
+
+body {
+  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: var(--gj-fundo);
+  color: var(--gj-texto);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #f0928d;
+  box-shadow: 0 0 0 0.25rem rgba(225, 37, 27, 0.15);
+}
+a:focus-visible,
+.nav-link:focus-visible {
+  outline: 2px solid var(--gj-vermelho);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+.titulo-pagina { font-weight: 700; }
+
+.btn-gj,
+.btn-gj-outline {
+  --bs-btn-focus-shadow-rgb: 225, 37, 27;
+}
+.btn-gj {
+  --bs-btn-disabled-bg: var(--gj-vermelho);
+  --bs-btn-disabled-border-color: var(--gj-vermelho);
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-opacity: 0.5;
+  background-color: var(--gj-vermelho);
+  border-color: var(--gj-vermelho);
+  color: #fff;
+  font-weight: 600;
+}
+.btn-gj:hover, .btn-gj:focus {
+  background-color: var(--gj-vermelho-escuro);
+  border-color: var(--gj-vermelho-escuro);
+  color: #fff;
+}
+.btn-gj-outline {
+  --bs-btn-disabled-bg: #fff;
+  --bs-btn-disabled-border-color: var(--gj-vermelho);
+  --bs-btn-disabled-color: var(--gj-vermelho);
+  --bs-btn-disabled-opacity: 0.5;
+  background-color: #fff;
+  border: 1px solid var(--gj-vermelho);
+  color: var(--gj-vermelho);
+  font-weight: 600;
+}
+.btn-gj-outline:hover, .btn-gj-outline:focus {
+  background-color: var(--gj-vermelho-claro);
+  border-color: var(--gj-vermelho);
+  color: var(--gj-vermelho-escuro);
+}
+
+.card-gj {
+  background: #fff;
+  border: 1px solid var(--gj-borda);
+  border-radius: 14px;
+  padding: 1.25rem;
+}
+
+.status {
+  display: inline-block;
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.status-aberta   { background: #e6f6ec; color: #1b7a43; }
+.status-urgente  { background: var(--gj-vermelho); color: #fff; }
+.status-encerrada{ background: #eeeef1; color: #6b6f7a; }
+.status-pendente { background: #fff4d6; color: #9a6b00; }
+.status-aceita   { background: #e6f6ec; color: #1b7a43; }
+.status-recusada { background: var(--gj-vermelho-claro); color: var(--gj-vermelho); }
+
+.placeholder-tela {
+  background: #fff;
+  border: 2px dashed #d5d6dc;
+  border-radius: 14px;
+  padding: 1.5rem;
+}
+
+.tela-auth {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  min-height: 100vh;
+  background: #fff;
+}
+.tela-auth-form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+}
+.form-caixa { width: 100%; max-width: 420px; }
+.form-caixa-larga { max-width: 560px; }
+
+@media (max-width: 768px) {
+  .tela-auth { grid-template-columns: 1fr; min-height: auto; }
+  .tela-auth-form { padding: 1.5rem 1rem 2rem; }
+}

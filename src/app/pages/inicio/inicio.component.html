@@ -1,0 +1,70 @@
+<ng-container *ngIf="auth.ehEstabelecimento()">
+  <div class="banner mb-4">
+    <div>
+      <h1 class="titulo-pagina h3 mb-1">Olá, {{ sessao?.nome }}!</h1>
+      <p class="mb-0">Acompanhe suas vagas e candidaturas.</p>
+    </div>
+    <a routerLink="/minhas-vagas" class="btn btn-light fw-semibold">
+      <i class="bi bi-plus-lg me-1"></i> Publicar nova vaga
+    </a>
+  </div>
+
+  <div *ngIf="erro" class="alert alert-danger py-2">{{ erro }}</div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-sm-6">
+      <div class="card-gj indicador">
+        <div class="icone"><i class="bi bi-briefcase"></i></div>
+        <div>
+          <div class="numero">{{ carregando ? '–' : vagasAbertas.length }}</div>
+          <div class="text-muted">Vagas abertas</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6">
+      <div class="card-gj indicador">
+        <div class="icone"><i class="bi bi-person-check"></i></div>
+        <div>
+          <div class="numero">{{ carregando ? '–' : candidaturasPendentes }}</div>
+          <div class="text-muted">Candidaturas pendentes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-gj">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="h5 mb-0">Próximas vagas</h2>
+      <a routerLink="/minhas-vagas" class="link-gj">Gerenciar vagas <i class="bi bi-arrow-right"></i></a>
+    </div>
+
+    <p *ngIf="!carregando && vagasAbertas.length === 0" class="text-muted mb-0">
+      Nenhuma vaga aberta no momento.
+    </p>
+
+    <ul class="list-unstyled mb-0 proximas" *ngIf="vagasAbertas.length > 0">
+      <li *ngFor="let vaga of vagasAbertas.slice(0, 4)" class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div>
+          <div class="fw-semibold">{{ vaga.titulo }}</div>
+          <small class="text-muted">
+            <i class="bi bi-calendar-event me-1"></i>{{ vaga.data | date: 'dd/MM/yyyy' }}
+            <span class="ms-2"><i class="bi bi-clock me-1"></i>{{ vaga.horario }}</span>
+          </small>
+        </div>
+        <span class="status" [ngClass]="'status-' + vaga.status.toLowerCase()">{{ vaga.status }}</span>
+      </li>
+    </ul>
+  </div>
+</ng-container>
+
+<ng-container *ngIf="auth.ehGarcom()">
+  <div class="banner mb-4">
+    <div>
+      <h1 class="titulo-pagina h3 mb-1">Olá, {{ sessao?.nome }}!</h1>
+      <p class="mb-0">Encontre trabalhos perto de você.</p>
+    </div>
+    <a routerLink="/oportunidades" class="btn btn-light fw-semibold">
+      <i class="bi bi-search me-1"></i> Ver oportunidades
+    </a>
+  </div>
+</ng-container>
