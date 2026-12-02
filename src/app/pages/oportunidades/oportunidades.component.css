@@ -1,1 +1,64 @@
 /* Estilos exclusivos da Listagem de oportunidades (Integrante B) */
+
+/* Barra de filtros */
+.filtros .form-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+.filtros .input-group-text {
+  background: #fff;
+  color: #6b6f7a;
+}
+
+.link-limpar {
+  color: var(--gj-vermelho);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.contador strong {
+  font-size: 1.1rem;
+}
+
+/* Cartão de cada vaga */
+.cartao-vaga {
+  border: 1px solid #ececf0;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(31, 33, 40, 0.04);
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.cartao-vaga:hover {
+  box-shadow: 0 6px 18px rgba(31, 33, 40, 0.08);
+  transform: translateY(-2px);
+}
+
+/* Quadradinho vermelho com o ícone, no canto do cartão */
+.icone-vaga {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 10px;
+  background: var(--gj-vermelho-claro);
+  color: var(--gj-vermelho);
+  font-size: 1.1rem;
+}
+
+/* Linhas de informação (data, horário, local, remuneração) */
+.info-vaga li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+.info-vaga i {
+  color: var(--gj-vermelho);
+}
+
+/* "sáb., 22/11/2026" -> "Sáb., 22/11/2026" */
+.dia {
+  text-transform: capitalize;
+}

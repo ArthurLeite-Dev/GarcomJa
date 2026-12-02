@@ -1,23 +1,104 @@
-<div class="mb-3">
-  <span class="badge text-bg-secondary">Em construção · Integrante B</span>
-  <h1 class="titulo-pagina h3 mt-2 mb-1">Oportunidades</h1>
-  <p class="text-muted">
-    Versão inicial só para testar a base. Veja a lista de tarefas em
-    <code>oportunidades.component.ts</code>.
-  </p>
+<!-- TELA 4: Listagem de oportunidades (Integrante B) -->
+<div class="mb-4">
+  <h1 class="titulo-pagina h3 mb-1">Oportunidades</h1>
+  <p class="text-muted mb-0">Encontre vagas temporárias e candidate-se em um clique.</p>
 </div>
 
-<ul class="list-group">
-  <li class="list-group-item d-flex justify-content-between align-items-center"
-      *ngFor="let vaga of vagas">
-    <div>
-      <strong>{{ vaga.titulo }}</strong><br>
-      <small class="text-muted">
-        {{ vaga.estabelecimento?.nomeComercial }} ·
-        {{ vaga.data | date: 'dd/MM/yyyy' }} ·
-        {{ vaga.remuneracao | currency: 'BRL' }}
-      </small>
+<!-- Barra de filtros: Enter em qualquer campo também filtra -->
+<form class="card-gj filtros mb-4" (ngSubmit)="filtrar()">
+  <div class="row g-3 align-items-end">
+    <div class="col-lg-5">
+      <label for="filtro-texto" class="form-label">Buscar</label>
+      <div class="input-group">
+        <span class="input-group-text"><i class="bi bi-search"></i></span>
+        <input id="filtro-texto" name="texto" type="text" class="form-control"
+               placeholder="Cargo, local ou bairro" [(ngModel)]="texto">
+      </div>
     </div>
-    <a class="btn btn-gj btn-sm" [routerLink]="['/oportunidades', vaga.id]">Ver detalhes</a>
-  </li>
-</ul>
+
+    <div class="col-sm-6 col-lg-3">
+      <label for="filtro-data" class="form-label">Data</label>
+      <div class="input-group">
+        <span class="input-group-text"><i class="bi bi-calendar3"></i></span>
+        <input id="filtro-data" name="data" type="date" class="form-control" [(ngModel)]="data">
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-lg-2">
+      <label for="filtro-remuneracao" class="form-label">Remuneração mínima</label>
+      <div class="input-group">
+        <span class="input-group-text">R$</span>
+        <input id="filtro-remuneracao" name="remuneracaoMinima" type="number" min="0" step="10"
+               class="form-control" placeholder="0" [(ngModel)]="remuneracaoMinima">
+      </div>
+    </div>
+
+    <div class="col-lg-2">
+      <button type="submit" class="btn btn-gj w-100" [disabled]="carregando">
+        <i class="bi bi-funnel me-1"></i>Filtrar
+      </button>
+    </div>
+  </div>
+</form>
+
+<!-- API desligada -->
+<div class="alert alert-danger d-flex align-items-center gap-2" *ngIf="erro">
+  <i class="bi bi-exclamation-triangle"></i>{{ erro }}
+</div>
+
+<ng-container *ngIf="!erro">
+  <!-- Contador -->
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <p class="mb-0 contador">
+      <strong>{{ vagas.length }} {{ vagas.length === 1 ? 'oportunidade' : 'oportunidades' }}</strong>
+      <span class="text-muted small ms-1">{{ vagas.length === 1 ? 'encontrada' : 'encontradas' }}</span>
+    </p>
+    <button type="button" class="btn btn-link btn-sm p-0 link-limpar" *ngIf="temFiltro && vagas.length > 0" (click)="limparFiltros()">
+      Limpar filtros
+    </button>
+  </div>
+
+  <!-- Lista vazia -->
+  <div class="card-gj text-center py-5" *ngIf="vagas.length === 0 && !carregando">
+    <i class="bi bi-search fs-1 text-muted"></i>
+    <h2 class="h5 mt-3">Nenhuma oportunidade encontrada</h2>
+    <p class="text-muted mb-3">Tente mudar a busca, a data ou a remuneração mínima.</p>
+    <button type="button" class="btn btn-gj-outline" *ngIf="temFiltro" (click)="limparFiltros()">
+      Limpar filtros
+    </button>
+  </div>
+
+  <!-- Cartões: um por vaga -->
+  <div class="row g-3">
+    <div class="col-md-6 col-xl-4" *ngFor="let vaga of vagas">
+      <div class="card h-100 cartao-vaga">
+        <div class="card-body d-flex flex-column">
+          <div class="d-flex align-items-start gap-2 pb-3 mb-3 border-bottom">
+            <span class="icone-vaga"><i class="bi bi-cup-hot"></i></span>
+            <div class="flex-grow-1">
+              <h2 class="h6 fw-bold mb-0">{{ vaga.titulo }}</h2>
+              <small class="text-muted">
+                {{ vaga.estabelecimento?.nomeComercial }}<span *ngIf="vaga.estabelecimento?.bairro"> · {{ vaga.estabelecimento?.bairro }}</span>
+              </small>
+            </div>
+            <span class="status" [ngClass]="'status-' + vaga.status.toLowerCase()">{{ vaga.status }}</span>
+          </div>
+
+          <ul class="list-unstyled small info-vaga mb-3">
+            <li><i class="bi bi-calendar3"></i><span class="dia">{{ vaga.data | date: 'EEE, dd/MM/yyyy' }}</span></li>
+            <li><i class="bi bi-clock"></i>{{ vaga.horario }}</li>
+            <li><i class="bi bi-geo-alt"></i>{{ vaga.local }}</li>
+            <li class="fw-bold"><i class="bi bi-cash-stack"></i>{{ vaga.remuneracao | currency: 'BRL' }}</li>
+          </ul>
+
+          <div class="d-flex align-items-center justify-content-between mt-auto">
+            <small class="text-muted">
+              <i class="bi bi-people me-1"></i>{{ vaga.quantidade }} {{ vaga.quantidade === 1 ? 'profissional' : 'profissionais' }}
+            </small>
+            <a class="btn btn-gj btn-sm" [routerLink]="['/oportunidades', vaga.id]">Ver detalhes</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-container>
