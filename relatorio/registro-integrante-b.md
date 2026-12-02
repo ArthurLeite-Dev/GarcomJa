@@ -81,3 +81,28 @@ docs: registro da tarefa B1 (oportunidades)
 > Como testar: entrar com `lucas@email.com`, abrir Oportunidades e seguir a tabela de testes em `relatorio/registro-integrante-b.md`.
 >
 > Observação para o A: o projeto precisa do JSON-Server **0.17.x**. A versão 1.x removeu `_expand`, `q` e `status_ne`, que o `vaga.service.ts` usa.
+
+---
+
+## Ajustes de design (revisão com a skill de UI/UX)
+
+- **Ramo:** o mesmo, `feature/oportunidades`
+- **Arquivos:** `oportunidades.component.html` e `.css` (o `.ts` não mudou)
+
+| Antes | Depois |
+|---|---|
+| Enquanto buscava, a tela mostrava "0 oportunidades" por um instante | "Buscando oportunidades..." e indicador girando; o botão Filtrar mostra o indicador também |
+| Filtros espremidos em telas médias (o campo de remuneração ficava estreito) | Filtros só ficam numa linha a partir de 1200px; antes disso quebram em duas linhas |
+| Contador mudava sem aviso para leitores de tela | Contador dentro de `role="status"` e `aria-live="polite"` |
+| Vários botões "Ver detalhes" iguais para leitores de tela | Cada um diz qual vaga abre (`aria-label="Ver detalhes: Garçom fim de semana"`) |
+| Ícones lidos por leitores de tela; dados sem rótulo | Ícones com `aria-hidden="true"`; "Data", "Horário", "Local" e "Remuneração" como texto só para leitores de tela |
+| Cartão só reagia ao mouse | Cartão também destaca quando o foco do teclado está nele (`:focus-within`), e não se mexe para quem pede menos movimento |
+| Formulário sem papel de busca | `role="search"` e campo de texto `type="search"` |
+
+Testado de novo: 7 vagas ao abrir, `savassi` + mínimo 150 = 3, `xyzabc` = lista vazia, limpar volta para 7, anel de foco no botão Filtrar pelo teclado, sem rolagem lateral no computador e no celular.
+
+### Commit
+
+```
+style: listagem de oportunidades com carregamento, filtros responsivos e acessibilidade
+```

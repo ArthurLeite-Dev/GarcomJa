@@ -4,33 +4,46 @@
 .filtros .form-label {
   font-size: 0.8rem;
   font-weight: 600;
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.35rem;
 }
 .filtros .input-group-text {
   background: #fff;
-  color: #6b6f7a;
-}
-
-.link-limpar {
-  color: var(--gj-vermelho);
-  font-weight: 600;
-  text-decoration: none;
+  color: var(--gj-texto-suave);
 }
 
 .contador strong {
   font-size: 1.1rem;
 }
 
+.link-limpar {
+  color: var(--gj-vermelho);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.25rem 0.5rem;
+}
+.link-limpar:hover {
+  color: var(--gj-vermelho-escuro);
+  background: var(--gj-vermelho-claro);
+}
+
+.min-w-0 { min-width: 0; }
+
 /* Cartão de cada vaga */
 .cartao-vaga {
-  border: 1px solid #ececf0;
+  border: 1px solid var(--gj-borda);
   border-radius: 14px;
   box-shadow: 0 2px 8px rgba(31, 33, 40, 0.04);
-  transition: box-shadow 0.15s ease, transform 0.15s ease;
+  transition: box-shadow 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
 }
-.cartao-vaga:hover {
-  box-shadow: 0 6px 18px rgba(31, 33, 40, 0.08);
+.cartao-vaga:hover,
+.cartao-vaga:focus-within {
+  border-color: #f4c3bf;
+  box-shadow: 0 8px 20px rgba(31, 33, 40, 0.08);
   transform: translateY(-2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cartao-vaga:hover,
+  .cartao-vaga:focus-within { transform: none; }
 }
 
 /* Quadradinho vermelho com o ícone, no canto do cartão */
@@ -52,13 +65,30 @@
   display: flex;
   align-items: flex-start;
   gap: 0.5rem;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.45rem;
 }
 .info-vaga i {
   color: var(--gj-vermelho);
+}
+.info-vaga .valor {
+  font-weight: 700;
+  font-size: 0.95rem;
 }
 
 /* "sáb., 22/11/2026" -> "Sáb., 22/11/2026" */
 .dia {
   text-transform: capitalize;
+}
+
+/* Ícone grande da lista vazia */
+.icone-vazio {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: var(--gj-vermelho-claro);
+  color: var(--gj-vermelho);
+  font-size: 1.6rem;
 }
