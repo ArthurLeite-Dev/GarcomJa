@@ -1,1 +1,89 @@
 /* Estilos exclusivos dos Detalhes da oportunidade (Integrante B) */
+
+.link-voltar {
+  color: var(--gj-vermelho);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+.link-voltar:hover {
+  color: var(--gj-vermelho-escuro);
+}
+
+/* Quadrado vermelho com o ícone, ao lado do título */
+.icone-vaga {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 12px;
+  background: var(--gj-vermelho-claro);
+  color: var(--gj-vermelho);
+  font-size: 1.3rem;
+}
+
+/* Caixinhas de Data, Horário, Local e Profissionais */
+.info-caixa {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  height: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ececf0;
+  border-radius: 10px;
+  font-size: 0.875rem;
+}
+.info-caixa > i {
+  color: var(--gj-vermelho);
+  font-size: 1.1rem;
+}
+
+/* "sáb., 12/12/2026" -> "Sáb., 12/12/2026" */
+.dia {
+  text-transform: capitalize;
+}
+
+/* Mantém as quebras de linha que o estabelecimento digitou */
+.descricao {
+  white-space: pre-line;
+}
+
+/* Valor grande da remuneração */
+.valor {
+  color: var(--gj-vermelho);
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+.valor small {
+  font-size: 0.8rem;
+}
+
+/* Círculo com as iniciais do estabelecimento */
+.avatar {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--gj-vermelho);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.estrela {
+  color: #f5b301;
+}
+
+.info-estabelecimento li {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+.info-estabelecimento i {
+  color: var(--gj-vermelho);
+}
