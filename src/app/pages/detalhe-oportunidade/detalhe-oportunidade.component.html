@@ -1,21 +1,27 @@
 <!-- TELA 5: Detalhes da oportunidade (Integrante B) -->
-<a routerLink="/oportunidades" class="link-voltar d-inline-block mb-3">
-  <i class="bi bi-chevron-left me-1"></i>Voltar para oportunidades
+<a routerLink="/oportunidades" class="link-voltar d-inline-flex align-items-center mb-3">
+  <i class="bi bi-chevron-left me-1" aria-hidden="true"></i>Voltar para oportunidades
 </a>
 
-<!-- Vaga não encontrada ou API desligada -->
-<div class="alert alert-danger d-flex align-items-center gap-2" *ngIf="erro">
-  <i class="bi bi-exclamation-triangle"></i>{{ erro }}
+<!-- Carregando -->
+<div class="d-flex align-items-center gap-2 text-muted py-5 justify-content-center" *ngIf="carregando" role="status">
+  <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+  Carregando a vaga...
 </div>
 
-<div class="row g-4" *ngIf="vaga">
+<!-- Vaga não encontrada ou API desligada -->
+<div class="alert alert-danger d-flex align-items-center gap-2" *ngIf="erro" role="alert">
+  <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>{{ erro }}
+</div>
+
+<div class="row g-4 align-items-start" *ngIf="vaga">
   <!-- Coluna principal: dados da vaga -->
   <div class="col-lg-8">
-    <div class="card-gj h-100">
+    <article class="card-gj">
       <div class="d-flex align-items-start gap-3 mb-4">
-        <span class="icone-vaga"><i class="bi bi-cup-hot"></i></span>
-        <div>
-          <span class="status mb-1" [ngClass]="'status-' + vaga.status.toLowerCase()">{{ vaga.status }}</span>
+        <span class="icone-vaga" aria-hidden="true"><i class="bi bi-cup-hot"></i></span>
+        <div class="min-w-0">
+          <span class="status mb-2" [ngClass]="'status-' + vaga.status.toLowerCase()">{{ vaga.status }}</span>
           <h1 class="titulo-pagina h3 mb-1">{{ vaga.titulo }}</h1>
           <p class="text-muted small mb-0">
             {{ vaga.estabelecimento?.nomeComercial }}<span *ngIf="vaga.estabelecimento?.bairro"> · {{ vaga.estabelecimento?.bairro }}</span><span *ngIf="vaga.estabelecimento?.cidade">, {{ vaga.estabelecimento?.cidade }}</span>
@@ -23,41 +29,41 @@
         </div>
       </div>
 
-      <!-- Quatro caixinhas de informação -->
+      <!-- Caixinhas de informação: Data, Horário e Profissionais lado a lado; Local na linha de baixo -->
       <div class="row g-3 mb-4">
-        <div class="col-sm-6 col-xl-3">
+        <div class="col-sm-4">
           <div class="info-caixa">
-            <i class="bi bi-calendar3"></i>
+            <i class="bi bi-calendar3" aria-hidden="true"></i>
             <div>
-              <small class="text-muted d-block">Data</small>
-              <span class="dia">{{ vaga.data | date: 'EEE, dd/MM/yyyy' }}</span>
+              <span class="rotulo">Data</span>
+              <span class="valor-info dia">{{ vaga.data | date: 'EEE, dd/MM/yyyy' }}</span>
             </div>
           </div>
         </div>
-        <div class="col-sm-6 col-xl-3">
+        <div class="col-sm-4">
           <div class="info-caixa">
-            <i class="bi bi-clock"></i>
+            <i class="bi bi-clock" aria-hidden="true"></i>
             <div>
-              <small class="text-muted d-block">Horário</small>
-              {{ vaga.horario }}
+              <span class="rotulo">Horário</span>
+              <span class="valor-info">{{ vaga.horario }}</span>
             </div>
           </div>
         </div>
-        <div class="col-sm-6 col-xl-3">
+        <div class="col-sm-4">
           <div class="info-caixa">
-            <i class="bi bi-geo-alt"></i>
+            <i class="bi bi-people" aria-hidden="true"></i>
             <div>
-              <small class="text-muted d-block">Local</small>
-              {{ vaga.local }}
+              <span class="rotulo">Profissionais</span>
+              <span class="valor-info">{{ vaga.quantidade }} {{ vaga.quantidade === 1 ? 'garçom' : 'garçons' }}</span>
             </div>
           </div>
         </div>
-        <div class="col-sm-6 col-xl-3">
+        <div class="col-12">
           <div class="info-caixa">
-            <i class="bi bi-people"></i>
+            <i class="bi bi-geo-alt" aria-hidden="true"></i>
             <div>
-              <small class="text-muted d-block">Profissionais</small>
-              {{ vaga.quantidade }} {{ vaga.quantidade === 1 ? 'garçom' : 'garçons' }}
+              <span class="rotulo">Local</span>
+              <span class="valor-info">{{ vaga.local }}</span>
             </div>
           </div>
         </div>
@@ -65,56 +71,65 @@
 
       <h2 class="h6 fw-bold">Descrição da vaga</h2>
       <p class="text-muted mb-0 descricao">{{ vaga.descricao || 'O estabelecimento não escreveu uma descrição.' }}</p>
-    </div>
+    </article>
   </div>
 
-  <!-- Coluna lateral: remuneração, botão e estabelecimento -->
-  <div class="col-lg-4 d-flex flex-column gap-4">
-    <div class="card-gj">
-      <small class="text-muted">Remuneração</small>
-      <p class="valor mb-3">{{ vaga.remuneracao | currency: 'BRL' }} <small class="text-muted fw-normal">por evento</small></p>
+  <!-- Coluna lateral: remuneração, botão e estabelecimento (fica parada ao rolar no computador) -->
+  <div class="col-lg-4">
+    <div class="coluna-acao d-flex flex-column gap-4">
+      <div class="card-gj">
+        <p class="text-muted small mb-0">Remuneração</p>
+        <p class="valor mb-3">{{ vaga.remuneracao | currency: 'BRL' }} <small class="text-muted fw-normal">por evento</small></p>
 
-      <button type="button" class="btn btn-gj w-100"
-              [disabled]="jaCandidatou || encerrada || enviando"
-              (click)="candidatar()">
-        <i class="bi" [ngClass]="jaCandidatou ? 'bi-check2-circle' : 'bi-hand-thumbs-up'"></i>
-        {{ jaCandidatou ? 'Interesse registrado' : (enviando ? 'Enviando...' : 'Tenho interesse') }}
-      </button>
+        <button type="button" class="btn btn-gj btn-lg w-100"
+                [disabled]="jaCandidatou || encerrada || enviando"
+                (click)="candidatar()">
+          <span class="spinner-border spinner-border-sm me-1" *ngIf="enviando" aria-hidden="true"></span>
+          <i class="bi me-1" *ngIf="!enviando" [ngClass]="jaCandidatou ? 'bi-check2-circle' : 'bi-hand-thumbs-up'" aria-hidden="true"></i>
+          {{ jaCandidatou ? 'Interesse registrado' : (enviando ? 'Enviando...' : 'Tenho interesse') }}
+        </button>
 
-      <!-- Resposta do botão -->
-      <div class="alert small mt-3 mb-0 py-2" *ngIf="mensagem"
-           [ngClass]="mensagemEhErro ? 'alert-danger' : 'alert-success'">
-        {{ mensagem }}
-      </div>
-
-      <p class="small text-muted mt-3 mb-0" *ngIf="encerrada">
-        Esta vaga foi encerrada e não recebe mais candidaturas.
-      </p>
-      <p class="small text-muted mt-3 mb-0" *ngIf="!encerrada && !mensagem">
-        O estabelecimento recebe a sua candidatura e decide se aceita.
-      </p>
-    </div>
-
-    <div class="card-gj" *ngIf="vaga.estabelecimento">
-      <h2 class="h6 fw-bold mb-3">Sobre o estabelecimento</h2>
-      <div class="d-flex align-items-center gap-2 mb-3">
-        <span class="avatar">{{ iniciais }}</span>
-        <div>
-          <strong class="d-block">{{ vaga.estabelecimento.nomeComercial }}</strong>
-          <small *ngIf="vaga.estabelecimento.avaliacao">
-            <i class="bi bi-star-fill estrela"></i>
-            {{ vaga.estabelecimento.avaliacao | number: '1.1-1' }}
-          </small>
+        <!-- Resposta do botão (lida também por leitores de tela) -->
+        <div role="status" aria-live="polite">
+          <div class="alert small d-flex gap-2 mt-3 mb-0 py-2" *ngIf="mensagem"
+               [ngClass]="mensagemEhErro ? 'alert-danger' : 'alert-success'">
+            <i class="bi" [ngClass]="mensagemEhErro ? 'bi-x-circle' : 'bi-check-circle'" aria-hidden="true"></i>
+            {{ mensagem }}
+          </div>
         </div>
+
+        <p class="small text-muted mt-3 mb-0" *ngIf="encerrada">
+          <i class="bi bi-lock me-1" aria-hidden="true"></i>Esta vaga foi encerrada e não recebe mais candidaturas.
+        </p>
+        <p class="small text-muted mt-3 mb-0" *ngIf="!encerrada && !mensagem">
+          O estabelecimento recebe a sua candidatura e decide se aceita.
+        </p>
       </div>
-      <ul class="list-unstyled small info-estabelecimento mb-0">
-        <li *ngIf="vaga.estabelecimento.bairro">
-          <i class="bi bi-geo-alt"></i>{{ vaga.estabelecimento.bairro }}<span *ngIf="vaga.estabelecimento.cidade">, {{ vaga.estabelecimento.cidade }}</span>
-        </li>
-        <li *ngIf="vaga.estabelecimento.telefone">
-          <i class="bi bi-telephone"></i>{{ vaga.estabelecimento.telefone }}
-        </li>
-      </ul>
+
+      <div class="card-gj" *ngIf="vaga.estabelecimento">
+        <h2 class="h6 fw-bold mb-3">Sobre o estabelecimento</h2>
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <span class="avatar" aria-hidden="true">{{ iniciais }}</span>
+          <div>
+            <strong class="d-block">{{ vaga.estabelecimento.nomeComercial }}</strong>
+            <small *ngIf="vaga.estabelecimento.avaliacao">
+              <i class="bi bi-star-fill estrela" aria-hidden="true"></i>
+              <span class="visually-hidden">Avaliação</span>
+              {{ vaga.estabelecimento.avaliacao | number: '1.1-1' }}
+            </small>
+          </div>
+        </div>
+        <ul class="list-unstyled small info-estabelecimento mb-0">
+          <li *ngIf="vaga.estabelecimento.bairro">
+            <i class="bi bi-geo-alt" aria-hidden="true"></i>
+            <span>{{ vaga.estabelecimento.bairro }}<span *ngIf="vaga.estabelecimento.cidade">, {{ vaga.estabelecimento.cidade }}</span></span>
+          </li>
+          <li *ngIf="vaga.estabelecimento.telefone">
+            <i class="bi bi-telephone" aria-hidden="true"></i>
+            <span><span class="visually-hidden">Telefone: </span>{{ vaga.estabelecimento.telefone }}</span>
+          </li>
+        </ul>
+      </div>
     </div>
   </div>
 </div>

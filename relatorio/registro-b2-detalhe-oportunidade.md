@@ -77,3 +77,28 @@ docs: registro da tarefa B2 (detalhe da oportunidade)
 > Arquivos: só `pages/detalhe-oportunidade/` e este registro. Nenhum Service foi alterado.
 >
 > Como testar: entrar com `lucas@email.com` e seguir a tabela de testes em `relatorio/registro-b2-detalhe-oportunidade.md`.
+
+---
+
+## Ajustes de design (revisão com a skill de UI/UX)
+
+- **Ramo:** o mesmo, `feature/detalhe-oportunidade`
+- **Arquivos:** `detalhe-oportunidade.component.html` e `.css` (o `.ts` não mudou)
+
+| Antes | Depois |
+|---|---|
+| Tela em branco enquanto a vaga carregava | Indicador "Carregando a vaga..." |
+| Data, Horário, Local e Profissionais em 4 caixas estreitas; o endereço quebrava em 4 linhas | Data, Horário e Profissionais lado a lado; Local numa linha inteira embaixo |
+| Coluna da direita rolava junto com a descrição | No computador, a coluna com o botão **Tenho interesse** acompanha a rolagem |
+| Botão "Tenho interesse" sem sinal de envio | Botão maior, com indicador girando durante o envio |
+| Mensagem de resposta sem aviso para leitores de tela | Mensagem dentro de `role="status"`, com ícone de sucesso ou erro |
+| Ícones lidos por leitores de tela | Ícones com `aria-hidden="true"`; "Avaliação" e "Telefone" com texto só para leitores de tela |
+| Avisos de erro sem papel de alerta | `role="alert"` nos avisos de vaga inexistente e API desligada |
+
+Testado de novo: abrir a vaga 4, clicar duas vezes em **Tenho interesse** (1 candidatura gravada), botão desabilitado continua vermelho, sem rolagem lateral no computador e no celular.
+
+### Commit
+
+```
+style: detalhes da oportunidade com carregamento, layout das informações e acessibilidade
+```

@@ -1,6 +1,7 @@
 /* Estilos exclusivos dos Detalhes da oportunidade (Integrante B) */
 
 .link-voltar {
+  min-height: 2rem;
   color: var(--gj-vermelho);
   font-weight: 600;
   font-size: 0.9rem;
@@ -8,7 +9,10 @@
 }
 .link-voltar:hover {
   color: var(--gj-vermelho-escuro);
+  text-decoration: underline;
 }
+
+.min-w-0 { min-width: 0; }
 
 /* Quadrado vermelho com o ícone, ao lado do título */
 .icone-vaga {
@@ -24,20 +28,34 @@
   font-size: 1.3rem;
 }
 
-/* Caixinhas de Data, Horário, Local e Profissionais */
+/* Caixinhas de Data, Horário, Profissionais e Local */
 .info-caixa {
   display: flex;
   align-items: flex-start;
-  gap: 0.6rem;
+  gap: 0.65rem;
   height: 100%;
-  padding: 0.75rem;
-  border: 1px solid #ececf0;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--gj-borda);
   border-radius: 10px;
-  font-size: 0.875rem;
+  background: var(--gj-fundo);
+  font-size: 0.9rem;
 }
 .info-caixa > i {
   color: var(--gj-vermelho);
-  font-size: 1.1rem;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+.rotulo {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gj-texto-suave);
+}
+.valor-info {
+  display: block;
+  font-weight: 500;
 }
 
 /* "sáb., 12/12/2026" -> "Sáb., 12/12/2026" */
@@ -48,16 +66,26 @@
 /* Mantém as quebras de linha que o estabelecimento digitou */
 .descricao {
   white-space: pre-line;
+  line-height: 1.65;
 }
 
 /* Valor grande da remuneração */
 .valor {
   color: var(--gj-vermelho);
-  font-size: 1.75rem;
+  font-size: 1.9rem;
   font-weight: 700;
+  line-height: 1.2;
 }
 .valor small {
   font-size: 0.8rem;
+}
+
+/* No computador a coluna da direita acompanha a rolagem */
+@media (min-width: 992px) {
+  .coluna-acao {
+    position: sticky;
+    top: 1.5rem;
+  }
 }
 
 /* Círculo com as iniciais do estabelecimento */
@@ -76,13 +104,13 @@
 }
 
 .estrela {
-  color: #f5b301;
+  color: #e0a100;
 }
 
 .info-estabelecimento li {
   display: flex;
   gap: 0.5rem;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.45rem;
 }
 .info-estabelecimento i {
   color: var(--gj-vermelho);
