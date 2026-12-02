@@ -10,18 +10,57 @@
   --gj-vermelho-escuro: #b91c14;
   --gj-vermelho-claro: #fdecea;
   --gj-fundo: #f6f6f8;
+  --gj-texto: #1f2128;
+  --gj-texto-suave: #5b5f6b;   /* cinza dos textos secundários: contraste 5,9:1 no fundo */
+  --gj-borda: #ececf0;
+
+  /* Ajustes do Bootstrap para seguir a marca */
+  --bs-secondary-color: var(--gj-texto-suave);   /* .text-muted mais legível (o padrão fica abaixo de 4,5:1) */
+  --bs-link-color-rgb: 225, 37, 27;              /* links na cor da marca */
+  --bs-link-hover-color-rgb: 185, 28, 20;
+  --bs-border-color: var(--gj-borda);
 }
 
 body {
   font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
   background: var(--gj-fundo);
-  color: #1f2128;
+  color: var(--gj-texto);
+}
+
+/* Foco do teclado visível e na cor da marca (campos e botões) */
+.form-control:focus,
+.form-select:focus {
+  border-color: #f0928d;
+  box-shadow: 0 0 0 0.25rem rgba(225, 37, 27, 0.15);
+}
+a:focus-visible,
+.nav-link:focus-visible {
+  outline: 2px solid var(--gj-vermelho);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* Quem prefere menos movimento (configuração do sistema) não vê animações */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
 
 .titulo-pagina { font-weight: 700; }
 
 /* Botões da marca: use btn-gj (preenchido) e btn-gj-outline (contorno) */
+.btn-gj,
+.btn-gj-outline {
+  --bs-btn-focus-shadow-rgb: 225, 37, 27;   /* anel de foco do teclado na cor da marca */
+}
 .btn-gj {
+  /* Sem estas variáveis, o Bootstrap deixa o botão desabilitado branco com texto escuro */
+  --bs-btn-disabled-bg: var(--gj-vermelho);
+  --bs-btn-disabled-border-color: var(--gj-vermelho);
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-opacity: 0.5;
   background-color: var(--gj-vermelho);
   border-color: var(--gj-vermelho);
   color: #fff;
@@ -33,6 +72,10 @@ body {
   color: #fff;
 }
 .btn-gj-outline {
+  --bs-btn-disabled-bg: #fff;
+  --bs-btn-disabled-border-color: var(--gj-vermelho);
+  --bs-btn-disabled-color: var(--gj-vermelho);
+  --bs-btn-disabled-opacity: 0.5;
   background-color: #fff;
   border: 1px solid var(--gj-vermelho);
   color: var(--gj-vermelho);
@@ -47,7 +90,7 @@ body {
 /* Cartão branco padrão */
 .card-gj {
   background: #fff;
-  border: 1px solid #ececf0;
+  border: 1px solid var(--gj-borda);
   border-radius: 14px;
   padding: 1.25rem;
 }
