@@ -1,12 +1,94 @@
-<div class="mb-3">
-  <span class="badge text-bg-secondary">Em construção · Integrante C</span>
-  <h1 class="titulo-pagina h3 mt-2 mb-1">Minhas vagas</h1>
-  <p class="text-muted">
-    Versão inicial só para testar a base. Veja a lista de tarefas em
-    <code>minhas-vagas.component.ts</code>.
-  </p>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <div>
+    <h1 class="titulo-pagina h3 mb-1">Minhas vagas</h1>
+    <p class="text-muted mb-0">Publique, edite e acompanhe as vagas do seu estabelecimento.</p>
+  </div>
+  <button type="button" class="btn btn-gj" (click)="novaVaga()" *ngIf="!mostrarFormulario">
+    <i class="bi bi-plus-lg me-1"></i> Nova vaga
+  </button>
 </div>
 
+<div *ngIf="mensagem" class="alert alert-success py-2">{{ mensagem }}</div>
+<div *ngIf="erro" class="alert alert-danger py-2">{{ erro }}</div>
+
+<!-- FORMULÁRIO: nova vaga / editar vaga -->
+<div *ngIf="mostrarFormulario" class="card-gj mb-4">
+  <h2 class="h5 mb-3">{{ vagaEmEdicao.id ? 'Editar vaga' : 'Nova vaga' }}</h2>
+
+  <div *ngIf="errosFormulario.length > 0" class="alert alert-danger py-2">
+    <ul class="mb-0 ps-3">
+      <li *ngFor="let e of errosFormulario">{{ e }}</li>
+    </ul>
+  </div>
+
+  <form (ngSubmit)="salvar()" novalidate>
+    <div class="row g-3">
+      <div class="col-md-8">
+        <label class="form-label" for="titulo">Título *</label>
+        <input id="titulo" name="titulo" class="form-control" [(ngModel)]="vagaEmEdicao.titulo"
+               placeholder="Ex.: Garçom para evento" required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="status">Status</label>
+        <select id="status" name="status" class="form-select" [(ngModel)]="vagaEmEdicao.status">
+          <option *ngFor="let s of opcoesStatus" [value]="s">{{ s }}</option>
+        </select>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label" for="data">Data *</label>
+        <input id="data" name="data" type="date" class="form-control" [(ngModel)]="vagaEmEdicao.data" required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="horario">Horário *</label>
+        <input id="horario" name="horario" class="form-control" [(ngModel)]="vagaEmEdicao.horario"
+               placeholder="Ex.: 18:00 às 23:30" required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="local">Local *</label>
+        <input id="local" name="local" class="form-control" [(ngModel)]="vagaEmEdicao.local"
+               placeholder="Endereço e bairro" required>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label" for="remuneracao">Remuneração (R$) *</label>
+        <input id="remuneracao" name="remuneracao" type="number" min="0.01" step="0.01" class="form-control"
+               [(ngModel)]="vagaEmEdicao.remuneracao" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="quantidade">Profissionais *</label>
+        <input id="quantidade" name="quantidade" type="number" min="1" step="1" class="form-control"
+               [(ngModel)]="vagaEmEdicao.quantidade" required>
+      </div>
+
+      <div class="col-12">
+        <label class="form-label" for="descricao">Descrição</label>
+        <textarea id="descricao" name="descricao" rows="3" class="form-control"
+                  [(ngModel)]="vagaEmEdicao.descricao"
+                  placeholder="Tarefas, traje, experiência desejada..."></textarea>
+      </div>
+    </div>
+
+    <div class="d-flex gap-2 mt-3">
+      <button type="submit" class="btn btn-gj" [disabled]="salvando">
+        {{ salvando ? 'Salvando...' : 'Salvar vaga' }}
+      </button>
+      <button type="button" class="btn btn-gj-outline" (click)="cancelar()" [disabled]="salvando">Cancelar</button>
+    </div>
+  </form>
+</div>
+
+<!-- FILTROS -->
+<div class="d-flex flex-wrap gap-2 mb-3" role="group" aria-label="Filtrar vagas">
+  <button type="button" class="btn btn-sm" [ngClass]="filtro === 'todas' ? 'btn-gj' : 'btn-gj-outline'"
+          (click)="filtro = 'todas'">Todas ({{ contar('todas') }})</button>
+  <button type="button" class="btn btn-sm" [ngClass]="filtro === 'abertas' ? 'btn-gj' : 'btn-gj-outline'"
+          (click)="filtro = 'abertas'">Abertas ({{ contar('abertas') }})</button>
+  <button type="button" class="btn btn-sm" [ngClass]="filtro === 'encerradas' ? 'btn-gj' : 'btn-gj-outline'"
+          (click)="filtro = 'encerradas'">Encerradas ({{ contar('encerradas') }})</button>
+</div>
+
+<!-- TABELA -->
 <div class="card-gj table-responsive">
   <table class="table align-middle mb-0">
     <thead>
@@ -15,19 +97,91 @@
         <th>Data</th>
         <th>Horário</th>
         <th>Remuneração</th>
+        <th>Profissionais</th>
         <th>Status</th>
+        <th class="text-end">Ações</th>
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let vaga of vagas">
+      <tr *ngFor="let vaga of vagasFiltradas" [class.table-active]="vagaSelecionada?.id === vaga.id">
         <td class="fw-semibold">{{ vaga.titulo }}</td>
         <td>{{ vaga.data | date: 'dd/MM/yyyy' }}</td>
         <td>{{ vaga.horario }}</td>
         <td>{{ vaga.remuneracao | currency: 'BRL' }}</td>
+        <td>{{ vaga.quantidade }}</td>
         <td>
           <span class="status" [ngClass]="'status-' + vaga.status.toLowerCase()">{{ vaga.status }}</span>
         </td>
+        <td class="text-end text-nowrap">
+          <button type="button" class="btn btn-sm btn-light acao" title="Visualizar vaga"
+                  aria-label="Visualizar vaga" (click)="visualizar(vaga)">
+            <i class="bi bi-eye"></i>
+          </button>
+          <button type="button" class="btn btn-sm btn-light acao" title="Editar vaga"
+                  aria-label="Editar vaga" (click)="editar(vaga)">
+            <i class="bi bi-pencil"></i>
+          </button>
+          <button type="button" class="btn btn-sm btn-light acao acao-excluir" title="Excluir vaga"
+                  aria-label="Excluir vaga" (click)="excluir(vaga)">
+            <i class="bi bi-trash"></i>
+          </button>
+        </td>
+      </tr>
+      <tr *ngIf="!carregando && vagasFiltradas.length === 0">
+        <td colspan="7" class="text-center text-muted py-4">
+          {{ vagas.length === 0 ? 'Você ainda não publicou vagas. Clique em Nova vaga para começar.' : 'Nenhuma vaga neste filtro.' }}
+        </td>
+      </tr>
+      <tr *ngIf="carregando">
+        <td colspan="7" class="text-center text-muted py-4">Carregando vagas...</td>
       </tr>
     </tbody>
   </table>
+</div>
+
+<!-- DETALHES (visualizar) -->
+<div *ngIf="vagaSelecionada as v" class="card-gj mt-4">
+  <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+    <div>
+      <h2 class="h5 mb-1">{{ v.titulo }}</h2>
+      <span class="status" [ngClass]="'status-' + v.status.toLowerCase()">{{ v.status }}</span>
+    </div>
+    <button type="button" class="btn-close" aria-label="Fechar detalhes" (click)="fecharDetalhes()"></button>
+  </div>
+
+  <div class="row g-3 detalhes">
+    <div class="col-sm-6 col-lg-3">
+      <div class="rotulo"><i class="bi bi-calendar-event me-1"></i>Data</div>
+      <div>{{ v.data | date: 'dd/MM/yyyy' }}</div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <div class="rotulo"><i class="bi bi-clock me-1"></i>Horário</div>
+      <div>{{ v.horario }}</div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <div class="rotulo"><i class="bi bi-cash me-1"></i>Remuneração</div>
+      <div>{{ v.remuneracao | currency: 'BRL' }}</div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <div class="rotulo"><i class="bi bi-people me-1"></i>Profissionais</div>
+      <div>{{ v.quantidade }}</div>
+    </div>
+    <div class="col-12">
+      <div class="rotulo"><i class="bi bi-geo-alt me-1"></i>Local</div>
+      <div>{{ v.local }}</div>
+    </div>
+    <div class="col-12">
+      <div class="rotulo"><i class="bi bi-card-text me-1"></i>Descrição</div>
+      <div class="descricao">{{ v.descricao || 'Sem descrição.' }}</div>
+    </div>
+  </div>
+
+  <div class="d-flex gap-2 mt-3">
+    <button type="button" class="btn btn-gj-outline btn-sm" (click)="editar(v)">
+      <i class="bi bi-pencil me-1"></i> Editar vaga
+    </button>
+    <button type="button" class="btn btn-outline-danger btn-sm" (click)="excluir(v)">
+      <i class="bi bi-trash me-1"></i> Excluir vaga
+    </button>
+  </div>
 </div>
