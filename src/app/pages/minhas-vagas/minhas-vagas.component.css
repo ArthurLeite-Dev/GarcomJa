@@ -1,1 +1,23 @@
+/* Estilos exclusivos da tela Minhas vagas (Integrante C) */
 
+.acao {
+  border: 1px solid #ececf0;
+  margin-left: 0.25rem;
+}
+.acao:hover {
+  color: var(--gj-vermelho);
+}
+.acao-excluir:hover {
+  background: var(--gj-vermelho-claro);
+}
+
+.detalhes .rotulo {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #6b6f7a;
+  margin-bottom: 0.15rem;
+}
+
+.descricao {
+  white-space: pre-line;
+}
