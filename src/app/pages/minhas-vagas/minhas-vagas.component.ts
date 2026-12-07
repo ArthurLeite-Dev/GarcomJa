@@ -43,14 +43,13 @@ export class MinhasVagasComponent implements OnInit {
   constructor(private vagaService: VagaService, private auth: AuthService) {}
 
   ngOnInit() {
-    // Só estabelecimento entra aqui.
     if (!this.auth.protegerPagina('estabelecimento')) {
       return;
     }
     this.carregar();
   }
 
-  /** Busca de novo as vagas do estabelecimento logado (chame depois de criar/editar/excluir). */
+  /** busca de novo as vagas do estabelecimento logado (chama depois de criar/editar/excluir) READ (listar)*/
   carregar() {
     const sessao = this.auth.sessao();
     if (!sessao) {
@@ -90,6 +89,7 @@ export class MinhasVagasComponent implements OnInit {
     return this.vagas.length;
   }
 
+  // inicializa o form com os padrões zerados
   vagaEmBranco(): Vaga {
     return {
       estabelecimentoId: 0, titulo: '', data: '', horario: '', local: '',
@@ -105,7 +105,6 @@ export class MinhasVagasComponent implements OnInit {
   }
 
   editar(vaga: Vaga) {
-    // cópia: assim a tabela não muda enquanto você digita
     this.vagaEmEdicao = { ...vaga };
     this.errosFormulario = [];
     this.mensagem = '';
@@ -144,7 +143,6 @@ export class MinhasVagasComponent implements OnInit {
     this.errosFormulario = this.validar();
     if (this.errosFormulario.length > 0) { return; }
 
-    // Garante números (o input pode devolver texto) e tira espaços sobrando.
     const v = this.vagaEmEdicao;
     v.titulo = v.titulo.trim();
     v.horario = v.horario.trim();
@@ -154,6 +152,7 @@ export class MinhasVagasComponent implements OnInit {
     v.quantidade = Number(v.quantidade);
 
     this.salvando = true;
+    // o botao salvar aqui serve tanto para o editar quanto para criar
     const editando = !!v.id;
     const requisicao = editando
       ? this.vagaService.atualizar(v)
@@ -164,7 +163,6 @@ export class MinhasVagasComponent implements OnInit {
         this.salvando = false;
         this.mostrarFormulario = false;
         this.mensagem = editando ? 'Vaga atualizada.' : 'Vaga publicada.';
-        // Se a vaga aberta nos detalhes foi editada, fecha o cartão para não mostrar dado velho.
         if (editando && this.vagaSelecionada?.id === v.id) {
           this.vagaSelecionada = null;
         }
