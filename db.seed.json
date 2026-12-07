@@ -89,6 +89,12 @@
       "horario": "14:00 às 19:00", "local": "Av. Otacílio Negrão de Lima, 2500 - Pampulha, Belo Horizonte",
       "remuneracao": 150, "quantidade": 2, "status": "Aberta",
       "descricao": "Festa infantil com buffet. Perfil paciente e simpático."
+    },
+    {
+      "id": 9, "estabelecimentoId": 2, "titulo": "Garçom para os cafetoes", "data": "2026-12-03",
+      "horario": "18:00 às 4:00", "local": "R. Festa da Nova 777, São Paulo",
+      "remuneracao": 160, "quantidade": 2, "status": "Urgente",
+      "descricao": "Sold out em uma casa para show. Show dos meninos da Nova entao precisara de um garçom cafetao"
     }
   ],
   "candidaturas": [
