@@ -2,8 +2,10 @@ import { ApplicationConfig, LOCALE_ID, provideZoneChangeDetection } from '@angul
 import { registerLocaleData } from '@angular/common';
 import localePt from '@angular/common/locales/pt';
 import { provideRouter } from '@angular/router';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { routes } from './app.routes';
+import { environment } from '../environments/environment';
+import { apiSimuladaInterceptor } from './services/api-simulada.interceptor';
 
 registerLocaleData(localePt);
 
@@ -11,7 +13,8 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
-    provideHttpClient(),
+    // No GitHub Pages não há JSON-Server: lá a API simulada responde no lugar dele.
+    provideHttpClient(withInterceptors(environment.apiSimulada ? [apiSimuladaInterceptor] : [])),
     { provide: LOCALE_ID, useValue: 'pt-BR' }
   ]
 };
