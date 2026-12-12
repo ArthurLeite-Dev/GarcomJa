@@ -4,8 +4,8 @@
       <h1 class="titulo-pagina h3 mb-1">Olá, {{ sessao?.nome }}!</h1>
       <p class="mb-0">Acompanhe suas vagas e candidaturas.</p>
     </div>
-    <a routerLink="/minhas-vagas" class="btn btn-light fw-semibold">
-      <i class="bi bi-plus-lg me-1"></i> Publicar nova vaga
+    <a routerLink="/minhas-vagas" [queryParams]="{ nova: 1 }" class="btn btn-light fw-semibold">
+      <i class="bi bi-plus-lg me-1" aria-hidden="true"></i> Publicar nova vaga
     </a>
   </div>
 

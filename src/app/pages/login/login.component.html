@@ -6,13 +6,13 @@
       <h1 class="titulo-pagina h3 mb-1">Bem-vindo de volta</h1>
       <p class="text-muted mb-4">Entre com seu e-mail e senha para acessar sua conta.</p>
 
-      <form (ngSubmit)="entrar()">
+      <form (ngSubmit)="entrar()" novalidate>
         <div class="mb-3">
           <label for="email" class="form-label fw-semibold">E-mail</label>
           <div class="input-group">
             <span class="input-group-text" aria-hidden="true"><i class="bi bi-envelope"></i></span>
             <input id="email" name="email" type="email" class="form-control" autocomplete="email"
-                   placeholder="seuemail@exemplo.com" [(ngModel)]="email">
+                   placeholder="seuemail@exemplo.com" maxlength="100" [(ngModel)]="email">
           </div>
         </div>
 
@@ -27,7 +27,7 @@
 
         <div class="alert alert-danger py-2" role="alert" *ngIf="erro">{{ erro }}</div>
 
-        <button type="submit" class="btn btn-gj w-100" [disabled]="!email || !senha || carregando">
+        <button type="submit" class="btn btn-gj w-100" [disabled]="!email.trim() || !senha || carregando">
           {{ carregando ? 'Entrando...' : 'Entrar' }}
         </button>
       </form>

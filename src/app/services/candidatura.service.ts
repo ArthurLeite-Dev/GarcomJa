@@ -21,6 +21,12 @@ export class CandidaturaService {
     return this.http.get<Candidatura[]>(`${this.url}?garconId=${garconId}&_expand=vaga`);
   }
 
+  /** Candidaturas pendentes de uma lista de vagas (ex.: ?vagaId=1&vagaId=2&status=Pendente). */
+  listarPendentesPorVagas(vagaIds: number[]) {
+    const filtroVagas = vagaIds.map((id) => `vagaId=${id}`).join('&');
+    return this.http.get<Candidatura[]>(`${this.url}?${filtroVagas}&status=Pendente`);
+  }
+
   buscarPorVagaEGarcom(vagaId: number, garconId: number) {
     return this.http.get<Candidatura[]>(`${this.url}?vagaId=${vagaId}&garconId=${garconId}`);
   }

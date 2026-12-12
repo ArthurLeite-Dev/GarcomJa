@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
+import { Observable } from 'rxjs';
 import { UsuarioService } from './usuario.service';
 import { EstabelecimentoService } from './estabelecimento.service';
 import { GarcomService } from './garcom.service';
@@ -44,23 +45,24 @@ export class AuthService {
   }
 
   private buscarPerfilEIniciarSessao(usuario: Usuario, aoTerminar: (erro: string | null) => void) {
-    if (usuario.tipo === 'estabelecimento') {
-      this.estabelecimentoService.buscarPorUsuarioId(usuario.id!).subscribe({
-        next: (lista) => {
-          this.guardarSessao(usuario, lista[0] ? lista[0].id! : 0);
-          aoTerminar(null);
-        },
-        error: () => aoTerminar('Erro ao carregar o perfil do estabelecimento.')
-      });
-    } else {
-      this.garcomService.buscarPorUsuarioId(usuario.id!).subscribe({
-        next: (lista) => {
-          this.guardarSessao(usuario, lista[0] ? lista[0].id! : 0);
-          aoTerminar(null);
-        },
-        error: () => aoTerminar('Erro ao carregar o perfil do garçom.')
-      });
-    }
+    const ehEstabelecimento = usuario.tipo === 'estabelecimento';
+    const perfil = ehEstabelecimento ? 'estabelecimento' : 'garçom';
+    const busca: Observable<{ id?: number }[]> = ehEstabelecimento
+      ? this.estabelecimentoService.buscarPorUsuarioId(usuario.id!)
+      : this.garcomService.buscarPorUsuarioId(usuario.id!);
+
+    busca.subscribe({
+      next: (lista: { id?: number }[]) => {
+        // Sem perfil a conta não consegue usar as telas: não abre a sessão.
+        if (lista.length === 0 || !lista[0].id) {
+          aoTerminar(`Não encontramos o perfil de ${perfil} desta conta. Fale com o suporte.`);
+          return;
+        }
+        this.guardarSessao(usuario, lista[0].id);
+        aoTerminar(null);
+      },
+      error: () => aoTerminar(`Erro ao carregar o perfil do ${perfil}.`)
+    });
   }
 
   private guardarSessao(usuario: Usuario, perfilId: number) {

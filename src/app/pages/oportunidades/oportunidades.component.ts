@@ -41,7 +41,14 @@ export class OportunidadesComponent implements OnInit {
     });
   }
 
+  erroRemuneracao = '';
+
   filtrar() {
+    this.erroRemuneracao = '';
+    if (this.remuneracaoMinima !== null && (isNaN(Number(this.remuneracaoMinima)) || Number(this.remuneracaoMinima) < 0)) {
+      this.erroRemuneracao = 'Informe um valor igual ou maior que zero.';
+      return;
+    }
     this.carregando = true;
     this.erro = '';
     this.vagaService.pesquisar({
@@ -58,6 +65,7 @@ export class OportunidadesComponent implements OnInit {
     this.texto = '';
     this.data = '';
     this.remuneracaoMinima = null;
+    this.erroRemuneracao = '';
     this.carregarTodas();
   }
 
