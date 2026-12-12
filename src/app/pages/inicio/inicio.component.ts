@@ -51,12 +51,15 @@ export class InicioComponent implements OnInit {
           .filter(v => v.status !== 'Encerrada')
           .sort((a, b) => a.data.localeCompare(b.data));
 
-        const idsDasMinhasVagas = vagas.map(v => v.id);
-        this.candidaturaService.listar().subscribe({
-          next: (todas) => {
-            this.candidaturasPendentes = todas.filter(
-              c => idsDasMinhasVagas.includes(c.vagaId) && c.status === 'Pendente'
-            ).length;
+        const idsDasMinhasVagas = vagas.map(v => v.id!);
+        if (idsDasMinhasVagas.length === 0) {
+          this.candidaturasPendentes = 0;
+          this.carregando = false;
+          return;
+        }
+        this.candidaturaService.listarPendentesPorVagas(idsDasMinhasVagas).subscribe({
+          next: (pendentes) => {
+            this.candidaturasPendentes = pendentes.length;
             this.carregando = false;
           },
           error: () => {

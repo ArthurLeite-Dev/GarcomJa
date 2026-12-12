@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -12,7 +12,7 @@ import { PainelMarcaComponent } from '../../components/painel-marca/painel-marca
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.css']
 })
-export class LoginComponent {
+export class LoginComponent implements OnInit {
   email = '';
   senha = '';
   erro: string | null = null;
@@ -20,8 +20,23 @@ export class LoginComponent {
 
   constructor(private auth: AuthService, private router: Router) {}
 
+  ngOnInit() {
+    // Quem já está logado não precisa ver o login: vai direto para o início.
+    if (this.auth.estaLogado()) {
+      this.router.navigate(['/inicio']);
+    }
+  }
+
   entrar() {
     this.erro = null;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(this.email.trim())) {
+      this.erro = 'Informe um e-mail válido (ex.: nome@exemplo.com).';
+      return;
+    }
+    if (!this.senha) {
+      this.erro = 'Informe a senha.';
+      return;
+    }
     this.carregando = true;
 
     this.auth.login(this.email, this.senha, (erro) => {

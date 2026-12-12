@@ -29,53 +29,69 @@
         </div>
       </div>
 
-      <form (ngSubmit)="cadastrar()">
+      <form (ngSubmit)="cadastrar()" novalidate>
         <div class="row g-3">
           <div class="col-md-6">
             <label for="nome" class="form-label fw-semibold">
               {{ tipo === 'estabelecimento' ? 'Nome do estabelecimento' : 'Nome completo' }}
             </label>
-            <input id="nome" name="nome" type="text" class="form-control" autocomplete="organization"
+            <input id="nome" name="nome" type="text" class="form-control" maxlength="80"
+                   [attr.autocomplete]="tipo === 'estabelecimento' ? 'organization' : 'name'"
                    [placeholder]="tipo === 'estabelecimento' ? 'Ex.: Bar do Zé' : 'Seu nome completo'"
-                   [(ngModel)]="nome">
+                   [(ngModel)]="nome"
+                   [class.is-invalid]="errosCampo['nome']">
+            <div class="invalid-feedback">{{ errosCampo['nome'] }}</div>
           </div>
 
           <div class="col-md-6" *ngIf="tipo === 'estabelecimento'">
             <label for="responsavel" class="form-label fw-semibold">Nome do responsável</label>
-            <input id="responsavel" name="responsavel" type="text" class="form-control" autocomplete="name"
-                   placeholder="Seu nome completo" [(ngModel)]="responsavel">
+            <input id="responsavel" name="responsavel" type="text" class="form-control" autocomplete="name" maxlength="80"
+                   placeholder="Seu nome completo" [(ngModel)]="responsavel"
+                   [class.is-invalid]="errosCampo['responsavel']">
+            <div class="invalid-feedback">{{ errosCampo['responsavel'] }}</div>
           </div>
 
           <div class="col-md-6">
             <label for="email" class="form-label fw-semibold">E-mail</label>
-            <input id="email" name="email" type="email" class="form-control" autocomplete="email"
-                   placeholder="contato@exemplo.com" [(ngModel)]="email">
+            <input id="email" name="email" type="email" class="form-control" autocomplete="email" maxlength="100"
+                   placeholder="contato@exemplo.com" [(ngModel)]="email"
+                   [class.is-invalid]="errosCampo['email']">
+            <div class="invalid-feedback">{{ errosCampo['email'] }}</div>
           </div>
 
           <div class="col-md-6">
             <label for="telefone" class="form-label fw-semibold">Telefone</label>
             <input id="telefone" name="telefone" type="tel" class="form-control" autocomplete="tel"
-                   placeholder="(31) 99999-0000" [(ngModel)]="telefone">
+                   placeholder="(31) 99999-0000" inputmode="tel" maxlength="15"
+                   [value]="telefone" (input)="formatarTelefone($event)"
+                   [class.is-invalid]="errosCampo['telefone']">
+            <div class="invalid-feedback">{{ errosCampo['telefone'] }}</div>
           </div>
 
           <div class="col-md-6">
             <label for="senha" class="form-label fw-semibold">Senha</label>
             <input id="senha" name="senha" type="password" class="form-control" autocomplete="new-password"
-                   placeholder="Mínimo 8 caracteres" [(ngModel)]="senha">
+                   placeholder="Mínimo 8 caracteres" [(ngModel)]="senha"
+                   [class.is-invalid]="errosCampo['senha']">
+            <div class="invalid-feedback">{{ errosCampo['senha'] }}</div>
           </div>
 
           <div class="col-md-6">
             <label for="confirmarSenha" class="form-label fw-semibold">Confirmar senha</label>
             <input id="confirmarSenha" name="confirmarSenha" type="password" class="form-control"
-                   autocomplete="new-password" placeholder="Repita a senha" [(ngModel)]="confirmarSenha">
+                   autocomplete="new-password" placeholder="Repita a senha" [(ngModel)]="confirmarSenha"
+                   [class.is-invalid]="errosCampo['confirmarSenha']">
+            <div class="invalid-feedback">{{ errosCampo['confirmarSenha'] }}</div>
           </div>
         </div>
 
         <div class="form-check my-3">
-          <input id="termos" name="termos" type="checkbox" class="form-check-input" [(ngModel)]="aceitouTermos">
+          <input id="termos" name="termos" type="checkbox" class="form-check-input" [(ngModel)]="aceitouTermos"
+                 [class.is-invalid]="errosCampo['termos']">
           <label for="termos" class="form-check-label small">
             Li e aceito os Termos de Uso e a Política de Privacidade
           </label>
+          <div class="invalid-feedback">{{ errosCampo['termos'] }}</div>
         </div>
 
         <div class="alert alert-danger py-2" role="alert" *ngIf="erro">{{ erro }}</div>

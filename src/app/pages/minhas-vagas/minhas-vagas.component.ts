@@ -12,6 +12,7 @@
  * ──────────────────────────────────────────────────────────────
  */
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { StatusVaga, Vaga } from '../../models/vaga';
@@ -36,17 +37,25 @@ export class MinhasVagasComponent implements OnInit {
   vagaEmEdicao: Vaga = this.vagaEmBranco();
   vagaSelecionada: Vaga | null = null;
   errosFormulario: string[] = [];
+  /** Erro de cada campo do formulário, mostrado embaixo do campo. */
+  errosCampo: Record<string, string> = {};
+  /** Data da vaga antes da edição: só uma data nova/alterada precisa ser de hoje em diante. */
+  private dataOriginal = '';
   salvando = false;
 
   readonly opcoesStatus: StatusVaga[] = ['Aberta', 'Urgente', 'Encerrada'];
 
-  constructor(private vagaService: VagaService, private auth: AuthService) {}
+  constructor(private vagaService: VagaService, private auth: AuthService, private rota: ActivatedRoute) {}
 
   ngOnInit() {
     if (!this.auth.protegerPagina('estabelecimento')) {
       return;
     }
     this.carregar();
+    // Botão "Publicar nova vaga" da tela de início chega aqui com ?nova=1
+    if (this.rota.snapshot.queryParamMap.get('nova')) {
+      this.novaVaga();
+    }
   }
 
   /** busca de novo as vagas do estabelecimento logado (chama depois de criar/editar/excluir) READ (listar)*/
@@ -99,40 +108,90 @@ export class MinhasVagasComponent implements OnInit {
 
   novaVaga() {
     this.vagaEmEdicao = this.vagaEmBranco();
-    this.errosFormulario = [];
+    this.dataOriginal = '';
+    this.limparErros();
     this.mensagem = '';
     this.mostrarFormulario = true;
+    this.rolarAte('formulario-vaga');
   }
 
   editar(vaga: Vaga) {
     this.vagaEmEdicao = { ...vaga };
-    this.errosFormulario = [];
+    this.dataOriginal = vaga.data;
+    this.limparErros();
     this.mensagem = '';
     this.mostrarFormulario = true;
+    this.rolarAte('formulario-vaga');
   }
 
   cancelar() {
     this.mostrarFormulario = false;
-    this.errosFormulario = [];
+    this.limparErros();
   }
 
   visualizar(vaga: Vaga) {
     this.vagaSelecionada = vaga;
+    this.rolarAte('detalhes-vaga');
+  }
+
+  /** Data de hoje no formato do input date (aaaa-mm-dd), no fuso de quem usa. */
+  get hoje(): string {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  private limparErros() {
+    this.errosFormulario = [];
+    this.errosCampo = {};
+  }
+
+  /** Leva a tela até o formulário/detalhes, que ficam fora da vista quando a tabela é longa. */
+  private rolarAte(id: string) {
+    setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   }
 
   fecharDetalhes() {
     this.vagaSelecionada = null;
   }
 
-  private validar(): string[] {
+  private validar(): Record<string, string> {
     const v = this.vagaEmEdicao;
-    const erros: string[] = [];
-    if (!v.titulo || !v.titulo.trim()) { erros.push('Informe o título.'); }
-    if (!v.data) { erros.push('Informe a data.'); }
-    if (!v.horario || !v.horario.trim()) { erros.push('Informe o horário.'); }
-    if (!v.local || !v.local.trim()) { erros.push('Informe o local.'); }
-    if (!v.remuneracao || v.remuneracao <= 0) { erros.push('A remuneração deve ser maior que zero.'); }
-    if (!v.quantidade || v.quantidade < 1) { erros.push('A quantidade de profissionais deve ser pelo menos 1.'); }
+    const erros: Record<string, string> = {};
+    const titulo = (v.titulo || '').trim();
+    if (!titulo) {
+      erros['titulo'] = 'Informe o título.';
+    } else if (titulo.length < 3) {
+      erros['titulo'] = 'O título precisa ter pelo menos 3 caracteres.';
+    }
+    if (!v.data) {
+      erros['data'] = 'Informe a data.';
+    } else if (v.data !== this.dataOriginal && v.data < this.hoje) {
+      erros['data'] = 'A data não pode ser anterior a hoje.';
+    }
+    const horario = (v.horario || '').trim();
+    const hora = '([01]?\\d|2[0-3]):[0-5]\\d';
+    if (!horario) {
+      erros['horario'] = 'Informe o horário.';
+    } else if (!new RegExp(`^${hora}\\s*(às|as|a|-)\\s*${hora}$`, 'i').test(horario)) {
+      erros['horario'] = 'Use o formato 18:00 às 23:30.';
+    }
+    const local = (v.local || '').trim();
+    if (!local) {
+      erros['local'] = 'Informe o local.';
+    } else if (local.length < 5) {
+      erros['local'] = 'Informe o endereço completo.';
+    }
+    if (v.remuneracao === null || v.remuneracao === undefined || Number(v.remuneracao) <= 0) {
+      erros['remuneracao'] = 'A remuneração deve ser maior que zero.';
+    } else if (Number(v.remuneracao) > 100000) {
+      erros['remuneracao'] = 'Confira o valor da remuneração.';
+    }
+    const quantidade = Number(v.quantidade);
+    if (v.quantidade === null || v.quantidade === undefined || !Number.isInteger(quantidade) || quantidade < 1) {
+      erros['quantidade'] = 'Informe um número inteiro de profissionais (pelo menos 1).';
+    } else if (quantidade > 100) {
+      erros['quantidade'] = 'O máximo é 100 profissionais por vaga.';
+    }
     return erros;
   }
 
@@ -140,8 +199,12 @@ export class MinhasVagasComponent implements OnInit {
     const sessao = this.auth.sessao();
     if (!sessao) { return; }
 
-    this.errosFormulario = this.validar();
-    if (this.errosFormulario.length > 0) { return; }
+    this.errosCampo = this.validar();
+    if (Object.keys(this.errosCampo).length > 0) {
+      this.errosFormulario = ['Corrija os campos destacados abaixo.'];
+      return;
+    }
+    this.errosFormulario = [];
 
     const v = this.vagaEmEdicao;
     v.titulo = v.titulo.trim();

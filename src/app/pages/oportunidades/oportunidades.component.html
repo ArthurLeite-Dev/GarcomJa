@@ -3,14 +3,14 @@
   <p class="text-muted mb-0">Encontre vagas temporárias e candidate-se em um clique.</p>
 </div>
 
-<form class="card-gj filtros mb-4" (ngSubmit)="filtrar()" role="search" aria-label="Filtrar oportunidades">
+<form class="card-gj filtros mb-4" (ngSubmit)="filtrar()" novalidate role="search" aria-label="Filtrar oportunidades">
   <div class="row g-3 align-items-end">
     <div class="col-md-12 col-xl-5">
       <label for="filtro-texto" class="form-label">Buscar</label>
       <div class="input-group">
         <span class="input-group-text" aria-hidden="true"><i class="bi bi-search"></i></span>
         <input id="filtro-texto" name="texto" type="search" class="form-control"
-               placeholder="Cargo, local ou bairro" [(ngModel)]="texto">
+               placeholder="Cargo, local ou bairro" maxlength="60" [(ngModel)]="texto">
       </div>
     </div>
 
@@ -27,7 +27,8 @@
       <div class="input-group">
         <span class="input-group-text" aria-hidden="true">R$</span>
         <input id="filtro-remuneracao" name="remuneracaoMinima" type="number" min="0" step="10"
-               inputmode="numeric" class="form-control" placeholder="0" [(ngModel)]="remuneracaoMinima">
+               inputmode="numeric" class="form-control" placeholder="0" [(ngModel)]="remuneracaoMinima"
+               [class.is-invalid]="erroRemuneracao" aria-describedby="erro-remuneracao">
       </div>
     </div>
 
@@ -38,6 +39,9 @@
       </button>
     </div>
   </div>
+  <p id="erro-remuneracao" class="text-danger small mt-2 mb-0" *ngIf="erroRemuneracao" role="alert">
+    <i class="bi bi-exclamation-circle me-1" aria-hidden="true"></i>Remuneração mínima: {{ erroRemuneracao }}
+  </p>
 </form>
 
 <div class="alert alert-danger d-flex align-items-center gap-2" *ngIf="erro" role="alert">
